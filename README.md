@@ -1,112 +1,50 @@
-# 🚀 AlphaScope: Inteligência Modular para Trading Quantitativo
+![AlphaScope](docs/assets/portfolio-banner.png)
 
-<p align="center">
-  <b>Português 🇧🇷</b> | <a href="README.en.md">English 🇺🇸</a>
-</p>
+# AlphaScope
 
----
+Quantitative research and paper trading for crypto markets.
 
-## 🇧🇷 Sobre o Projeto
+[Leia em português](README.pt-BR.md) · [Engineering guide](docs/PORTFOLIO_GUIDE.md)
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Status](https://img.shields.io/badge/status-active-success.svg)
-![Trading](https://img.shields.io/badge/trading-crypto-orange.svg)
+## Problem and approach
 
-**AlphaScope** é uma plataforma quantitativa modular desenvolvida para o mercado de criptomoedas. O sistema automatiza todo o ciclo de vida do trading: desde a ingestão massiva de dados (Binance, GDELT, Fear & Greed) até a execução de Paper Trading monitorada por modelos de Machine Learning e NLP.
+Market feeds, features and strategy assumptions are difficult to compare when they are evaluated in separate workflows. AlphaScope puts data preparation, modelling and simulation in a single research workflow.
 
-### 🎯 O Propósito
-O objetivo principal do AlphaScope é democratizar o **Trading Quantitativo Profissional**. 
-- **Trading sem Emoção:** Decisões baseadas em dados e scoring híbrido.
-- **Automação 24/7:** Um motor de runtime (Daemon) que mantém o sistema operando ininterruptamente.
-- **Inteligência de Mercado:** Processamento de notícias em tempo real para capturar o sentimento do mercado antes que ele se reflita nos preços.
+## Implemented capabilities
 
----
+Market ingestion and feature engineering, backtesting, paper trading, and CLI and API entry points.
 
-## 🏗️ Arquitetura do Sistema
+## Architecture
+
+Python · pandas · NumPy · FastAPI · SQLAlchemy
 
 ```mermaid
-graph TD
-    subgraph "Camada de Dados"
-        A1[Binance OHLCV] --> B[(SQLite/Postgres)]
-        A2[GDELT News] --> B
-        A3[Fear & Greed Index] --> B
-    end
-
-    subgraph "Cérebro IA"
-        B --> C[Feature Engineering]
-        C --> D[NLP Sentiment Analysis]
-        C --> E[ML Model Predictors]
-        D & E --> F[Hybrid Asset Ranking]
-    end
-
-    subgraph "Execução e Runtime"
-        F --> G[Signal Dispatcher]
-        G --> H[Paper Trader / Live Simulator]
-        H --> I[Risk Manager]
-    end
-
-    subgraph "Observabilidade"
-        I --> J[Telegram Alerts]
-        I --> K[Streamlit Dashboard]
-        I --> L[Next.js Frontend]
-    end
+flowchart LR
+    A["Market sources"]
+    B["Features and models"]
+    C["Backtest and simulation"]
+    D["CLI and API"]
+    A --> B
+    B --> C
+    C --> D
 ```
 
----
+## Status and limitations
 
-## 🛠️ Tecnologias Utilizadas
-- **Linguagem:** Python 3.10+ (Core), Go (Serviços), Rust (Performance).
-- **Dados:** SQLite (Dev), PostgreSQL (Produção), DuckDB (Pesquisa).
-- **IA/ML:** Scikit-Learn, NLP Scoring, Optuna (Auto-ML).
-- **Interface:** FastAPI (API), Next.js (Frontend), Streamlit (Dashboard).
+Research software under development. The audit compiled 419 Python files. The full suite and live integrations were outside that validation.
 
----
+## Local usage
 
-## 🚀 Como Iniciar
+Use Python 3.11+ in an isolated environment. Run `python -m pip install -e .`, then `alphascope --help`. Use offline fixtures and simulation for evaluation.
 
-### 1. Instalação
-```powershell
-# Clone o repositório
-git clone https://github.com/OtavioHG/alphascope.git
-cd alphascope
+## Evidence
 
-# Ambiente Virtual
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip install -e .
-```
+[Source package](src/alphascope/) · [Backtest tests](tests/test_backtest.py) · [Technical documentation](docs/README.md)
 
-### 2. Validar Ambiente
-```powershell
-python -m alphascope.cli doctor
-```
+## Roadmap
 
----
+Reproduce the complete suite and document the validated simulation scenarios before expanding the runtime evidence.
 
-## 💻 Comandos Principais
+## License
 
-| Comando | Descrição |
-| :--- | :--- |
-| `ingest-market` | Coleta dados históricos da Binance. |
-| `build-features` | Processa indicadores técnicos (RSI, Médias, etc). |
-| `rank-assets` | Gera o ranking de ativos baseado no modelo de IA. |
-| `paper-trade` | Inicia o trading simulado em tempo real. |
-| `run-continuous` | Mantém o sistema rodando em ciclos infinitos. |
-| `runtime-status` | Verifica a saúde do sistema e do Daemon. |
-
----
-
-## 📈 Roadmap & Futuro
-1. **Execução Real:** Integração com exchanges via CCXT.
-2. **Meta-Learning:** IA que aprende com o próprio histórico de trades.
-3. **UI Avançada:** Integração total do painel Next.js.
-
----
-
-## ⚠️ Aviso Legal
-Este software é para fins educacionais e de pesquisa. O trading de criptomoedas envolve alto risco. Não nos responsabilizamos por perdas financeiras.
-
----
-⭐ **Gostou do projeto? Dê um Star no repositório!**
+[MIT](LICENSE)
